@@ -58,6 +58,9 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
+    implementation (libs.androidx.navigation.fragment.ktx)
+    implementation (libs.androidx.navigation.ui.ktx)
+
     // Authenticate with Google
     implementation(libs.andoidx.credentials)
     implementation(libs.androidx.credential.play.services.auth)
@@ -127,3 +130,12 @@ dependencies {
 
 // Apply the Google Services plugin here
 apply(plugin = "com.google.gms.google-services")
+
+tasks.named("preBuild") {
+}
+
+// >> GIT_ALL_IN_ONE:preBuildStartApi// << GIT_ALL_IN_ONE:preBuildStartApi
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
+}
